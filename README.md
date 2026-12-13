@@ -3,7 +3,9 @@
 Homebrew formulae by antialias.
 
 ```sh
-brew install antialias/tap/slicer-balancer
+brew tap antialias/tap
+brew trust antialias/tap   # Homebrew 7 loads formulae only from taps you trust
+brew install slicer-balancer
 ```
 
 | Formula | What it is |
