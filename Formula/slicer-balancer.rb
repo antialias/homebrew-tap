@@ -10,12 +10,8 @@ class SlicerBalancer < Formula
   def install
     system "npm", "install", *std_npm_args
     # Homebrew's node, whatever is first on PATH (launchd's PATH for brew services has none).
-    bin.env_script_all_files libexec/"bin", PATH: "#{Formula["node"].opt_bin}:$PATH"
+    bin.env_script_all_files libexec/"bin", PATH: "#{formula_opt_bin("node")}:$PATH"
     etc.install libexec/"lib/node_modules/slicer-balancer/deploy/example/slicer-balancer.env"
-  end
-
-  def post_install
-    (var/"slicer-balancer").mkpath
   end
 
   def caveats
@@ -49,7 +45,7 @@ class SlicerBalancer < Formula
     pid = spawn bin/"slicer-balancer", "--env-file", testpath/"test.env"
     begin
       sleep 3
-      assert_match "200", shell_output("curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:#{port}/health")
+      assert_match '"workers":[{"name":"a"', shell_output("curl -fsS http://127.0.0.1:#{port}/health")
       assert_path_exists testpath/"data/dispatch.sqlite"
     ensure
       Process.kill("TERM", pid)
